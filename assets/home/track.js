@@ -4,7 +4,9 @@
    If the visitor said yes to the privacy question (the bar at the bottom of the home page), each batch also carries the remembered random code and the campaign tags
    of the visit on which they said yes (illi.note), so a return visit can be told from a new one. Nobody else's batch does.
    Events go to illi's own database through the site-event Edge Function (sendBeacon, text/plain JSON, batches of 20).
-   Local testing only: on localhost, ?track_endpoint=<url> points it at a mock server. */
+   Tests are never visitors: a page served from this computer (localhost, 127.0.0.1) sends only to the mock server named by
+   ?track_endpoint=<url>, and nothing at all without one; a browser driven by automation (navigator.webdriver: puppeteer,
+   Playwright, Selenium) sends nothing to the live endpoint. The site-event function also refuses local origins (2026-11-30). */
 (function () {
   'use strict';
   var N = navigator, W = window, D = document, L = location;
@@ -18,7 +20,9 @@
   }
   if (N.globalPrivacyControl || N.doNotTrack == '1' || !crypto.randomUUID || stopped()) return;
   var q = new URLSearchParams(L.search);
-  var END = (/^(localhost|127\.0\.0\.1)$/.test(L.hostname) && q.get('track_endpoint')) || 'https://wbobpjzkasbnkxbiiioe.supabase.co/functions/v1/site-event';
+  var END = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(L.hostname) ? q.get('track_endpoint')
+    : N.webdriver ? '' : 'https://wbobpjzkasbnkxbiiioe.supabase.co/functions/v1/site-event';
+  if (!END) return;
   var ua = N.userAgent, uad = N.userAgentData;
   var dev = /iPad/.test(ua) || (/Mac/.test(ua) && N.maxTouchPoints > 1) || (/Android/.test(ua) && !/Mobile/.test(ua)) ? 'tablet'
     : (uad && uad.mobile) || /Mobi|iPhone|Android/.test(ua) ? 'phone' : 'desktop';

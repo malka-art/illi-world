@@ -94,7 +94,7 @@ function siteServer() {
 
   // ---------- the real site-event function, run by Deno, pointed at the stand-in ----------
   const fn = spawn('deno', ['run', '--cached-only', '--allow-net', '--allow-env', path.join(CODE, 'supabase/functions/site-event/index.ts')], {
-    env: { ...process.env, SUPABASE_URL: `http://127.0.0.1:${REST_PORT}`, SUPABASE_SERVICE_ROLE_KEY: 'local-stand-in-not-a-key' },
+    env: { ...process.env, SUPABASE_URL: `http://127.0.0.1:${REST_PORT}`, SUPABASE_SERVICE_ROLE_KEY: 'local-stand-in-not-a-key', SITE_EVENT_ALLOW_LOCAL: '1' },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   let fnOut = '';
