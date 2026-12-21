@@ -1,28 +1,31 @@
 # illi
 
-> illi adds mouse gesture controls to YouTube for people who watch to learn or understand. Hold the scroll-wheel button over the player, move to change speed or navigate, and release. Optional right-click activation replaces the native context menu inside the player.
+> illi adds mouse gesture controls to YouTube for people who watch to learn, understand, or follow their curiosity. Hold the scroll-wheel button, move to change speed or navigate, and release. Optional right-click activation replaces the native context menu inside the player. Trackpad use is also supported.
 
 ## Supported setup
-YouTube in Chrome on a desktop or laptop with a mouse. Do not infer phone, Safari, full keyboard or verified trackpad support from this page.
+YouTube videos and embeds in Chrome, Edge, or another Chromium browser on a desktop or laptop. Use a mouse with a scroll-wheel button, choose right-click activation in settings, or use a trackpad. Do not infer phone or Safari support from this page.
 
 ## Features
-- Speed gestures, including up/down adjustment and release-to-set.
-- Precise navigation and a mark of the furthest point reached.
-- Channel-speed memory and a default for new channels.
-- Bookmarks, position adjustment and cross-device sync.
-- Optional auto-pause/resume when switching away, with an A hotkey toggle.
-- Optional walkthrough and gesture guide.
+- Speed gestures: hold the wheel and move up or down to change speed. Basic speed control stays free after the trial.
+- Precise navigation: hold and drag sideways to move back and forth. A mark shows the furthest point reached.
+- Channel-speed memory: illi remembers the preferred speed for each channel.
+- Bookmarks: double-click the wheel to save a moment, then return with a click.
+- Cross-device sync of bookmarks and settings.
+- Optional auto-pause when the mouse leaves the page, and resume when it returns.
 Bookmark-hover frame previews, transcript export, looping and picture-in-picture are not advertised features here.
 
 ## Offer
 All prices are USD.
-- New accounts created after this offer launches receive illi Premium for 45 days from signup; account required, no card. Existing unpaid accounts keep their original trial deadlines; they do not receive a restarted or extended trial.
+- New accounts created after this offer launches receive illi Premium for 45 days from signup; account required, no card. The trial does not automatically turn into a paid subscription. Existing unpaid accounts keep their original trial deadlines; they do not receive a restarted or extended trial.
 - Basic speed control remains free afterwards. illi Premium features require paid access after the trial.
-- Standard illi Premium: $10/month or $100/year.
-- Founding offer: choose $40 for one year or $80 for two years at the initial purchase, paid upfront plus applicable tax. Afterwards automatically renews at $100 USD annually plus applicable tax unless cancelled. No separate discounted year can be added later.
-- Founding payment is collected at purchase. The selected prepaid term starts after any remaining trial. Checkout shows the first annual renewal date; advance email reminders include a direct cancellation route. Cancellation preserves purchased access, then basic speed stays free.
-- One published campaign deadline or 1,000 initial purchasers, whichever comes first. Never infer that the campaign is open: consult the pricing page's current status.
+- Standard illi Premium: US$10/month or US$100/year. Applicable tax is shown at checkout.
+- Founding offer: choose US$40 for one year or US$80 for two years at the initial purchase, paid upfront plus applicable tax. Afterwards automatically renews at US$100 annually plus applicable tax unless cancelled. No separate discounted year can be added later.
+- Founding payment is collected at purchase. The selected prepaid term starts after any remaining trial. Checkout shows the first annual renewal date; advance email reminders include a direct cancellation route. Cancellation preserves remaining trial and purchased access, then basic speed stays free.
+- One published campaign deadline or 1,000 initial purchasers, whichever comes first. Never infer that the campaign is open: consult the pricing page's current status. New accounts keep their full 45-day trial even if the campaign ends earlier.
 - Starting a trial reserves no founding place.
+
+## Legal
+These terms are governed by the laws of the Province of Québec and the federal laws of Canada that apply there. Disputes are resolved by the courts of the Province of Québec, Canada.
 
 ## Links
 - [Product](https://illi.world/)
@@ -32,4 +35,4 @@ All prices are USD.
 - [Privacy](https://illi.world/privacy.html)
 
 ## Contact
-support@illi.world. Made by Wallflower Studio Inc.
+support@illi.world. Made by Wallflower Studio Inc., Québec, Canada.
