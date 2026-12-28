@@ -9,10 +9,52 @@
      from their own <name>.html (status 200, made by .tools/partner-pages.cjs). This file is the safety net: if the first part
      of the address is a name on the list in /assets/partners.js (capitals, a trailing slash, or a page not yet generated), it
      sends the visitor on to the home page with that partner's tags, the same way, though with status 404. It stores nothing
-     and sends nothing. Every path here is absolute, because this file is served at any depth. -->
+     and sends nothing. Every path here is absolute, because this file is served at any depth.
+     /gift/<code> is the other safety net: GitHub Pages has no folder per pass code, so a matching path loads the /gift
+     experience in place and leaves window.location.pathname unchanged for the extension content script. -->
 <script src="/assets/partners.js"></script>
 <script>
 (function () {
+  var gift = location.pathname.match(/^\/gift\/([A-Za-z0-9_-]{16,128})\/?$/);
+  if (gift) {
+    document.documentElement.setAttribute("data-gift-route", "1");
+    function runScripts(root) {
+      Array.prototype.forEach.call(root.querySelectorAll("script"), function (old) {
+        var s = document.createElement("script");
+        Array.prototype.forEach.call(old.attributes, function (attr) {
+          s.setAttribute(attr.name, attr.value);
+        });
+        if (!old.src) s.textContent = old.textContent;
+        old.parentNode.replaceChild(s, old);
+      });
+    }
+    function bootGift() {
+      fetch("/gift/index.html", { credentials: "same-origin" })
+        .then(function (res) {
+          if (!res.ok) throw new Error("gift");
+          return res.text();
+        })
+        .then(function (html) {
+          var next = new DOMParser().parseFromString(html, "text/html");
+          document.documentElement.lang = next.documentElement.lang || "en";
+          document.head.innerHTML = next.head.innerHTML;
+          document.title = next.title;
+          document.body.className = next.body.className;
+          document.body.innerHTML = next.body.innerHTML;
+          Array.prototype.forEach.call(next.body.attributes, function (attr) {
+            document.body.setAttribute(attr.name, attr.value);
+          });
+          runScripts(document.head);
+          runScripts(document.body);
+        })
+        .catch(function () {
+          document.documentElement.removeAttribute("data-gift-route");
+        });
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootGift);
+    else bootGift();
+    return;
+  }
   var parts = location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase().split('/');
   var name = parts[0], list = window.ILLI_PARTNERS || [];
   if (!name || parts.length > 1 || list.indexOf(name) < 0) return;
@@ -32,7 +74,7 @@
   @font-face{font-family:Inter;src:url('/assets/home/inter-latin-400.woff2') format('woff2');font-weight:400;font-display:swap}
   @font-face{font-family:Sora;src:url('/assets/home/sora-latin-700.woff2') format('woff2');font-weight:700;font-display:swap}
   *{box-sizing:border-box}
-  html[data-partner] body{visibility:hidden}   /* a partner link is on its way to the home page: no flash of this page */
+  html[data-partner] body,html[data-gift-route] body{visibility:hidden}   /* a partner link is on its way to the home page, or a gift path is swapping in /gift: no flash of this page */
   body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:48px 16px;background:var(--illi-surface-sunken);color:var(--illi-text-primary);font-family:var(--illi-font-primary),-apple-system,'Segoe UI',sans-serif}
   main{max-width:460px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
   img{display:block}
