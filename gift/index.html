@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Free Lifetime Pass - illi</title>
+<meta name="description" content="Redeem your illi Free Lifetime Pass. Lifetime Premium, no credit card required.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/home/sora-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/illi-tokens.css">
+<link rel="stylesheet" href="/gift/gift.css">
+<script src="/gift/gift.js" defer></script>
+</head>
+<body data-view="loading">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="flow-head">
+  <a class="brand" href="/" aria-label="illi home">
+    <img src="/assets/home/illi-wordmark-color-light.svg" width="88" height="60" alt="illi">
+  </a>
+</header>
+
+<main id="main" class="flow-main">
+  <noscript>
+    <div class="card">
+      <h1>Turn on JavaScript to redeem this pass.</h1>
+      <p class="sub">You can still install illi from the Chrome Web Store, or email hey@illi.world for help.</p>
+    </div>
+  </noscript>
+
+  <section class="card" data-panel="loading" aria-live="polite">
+    <p class="kicker">Free Lifetime Pass</p>
+    <h1>Checking your pass…</h1>
+    <p class="sub">One moment.</p>
+  </section>
+
+  <section class="card" data-panel="enter" hidden>
+    <p class="kicker">Free Lifetime Pass</p>
+    <h1>Enter your pass code</h1>
+    <p class="sub">Paste the code from your gift link. Lifetime illi Premium, no credit card required.</p>
+    <form id="codeForm" novalidate>
+      <label class="field-label" for="codeInput">Pass code</label>
+      <input class="field" id="codeInput" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="128" placeholder="Your pass code" aria-describedby="codeError">
+      <p class="field-error" id="codeError" role="alert" hidden></p>
+      <button class="button" type="submit">Continue</button>
+    </form>
+    <p class="quiet"><a href="https://chromewebstore.google.com/detail/illi-mouse-gesture-video/hocdlcekmbokkepblkopcefmenhnincg" target="_blank" rel="noopener">Install illi first</a></p>
+  </section>
+
+  <section class="card" data-panel="signin" hidden>
+    <p class="kicker">Free Lifetime Pass</p>
+    <h1 id="signinTitle">Lifetime Premium, on us.</h1>
+    <p class="sub" id="signinLead">No credit card required. Sign in with your email to unlock lifetime illi Premium.</p>
+    <form class="otp-form" id="otpForm" novalidate>
+      <div class="otp-step" data-step="email" id="otpEmailStep">
+        <label class="field-label" for="otpEmail">Email address</label>
+        <input type="email" name="email" id="otpEmail" class="field" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" aria-describedby="otpEmailError">
+        <p class="field-error" id="otpEmailError" role="alert" hidden></p>
+      </div>
+      <div class="otp-step" data-step="code" id="otpCodeStep" hidden>
+        <h2 class="step-title" id="otpCodeHeading">Check your email</h2>
+        <p class="sub">Enter the 6-digit code we just sent to <span class="otp-email-echo" id="otpEmailEcho"></span></p>
+        <label class="field-label" for="otpCode">6-digit code</label>
+        <input type="text" id="otpCode" class="field is-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" aria-describedby="otpCodeError">
+        <p class="field-error" id="otpCodeError" role="alert" hidden></p>
+      </div>
+      <div class="check" id="turnstileSlot" data-check="ok">
+        <p class="check-pending" role="status"><span class="busy" aria-hidden="true"></span>Just making sure you’re human.</p>
+        <div class="check-frame-slot" id="tsFrameSlot"></div>
+        <p class="check-hint">One quick check, then you’re in.</p>
+        <div class="check-failed" role="alert">
+          <p class="field-error">The security check didn’t finish.</p>
+          <button type="button" class="linklike" id="checkRetry">Try again</button>
+        </div>
+        <p class="check-way">Still stuck? Open this page in a regular browser window, or email <a href="mailto:hey@illi.world">hey@illi.world</a>.</p>
+      </div>
+      <div class="otp-actions">
+        <button type="submit" class="button" id="otpSubmit" disabled>Continue</button>
+        <button type="submit" class="button" id="otpVerify" hidden>Verify</button>
+        <div class="otp-links" id="otpLinks" hidden>
+          <button type="button" class="linklike" id="otpDiff">Use a different email</button>
+          <span class="sep" aria-hidden="true">·</span>
+          <button type="button" class="linklike" id="otpResend">Resend code</button>
+        </div>
+      </div>
+    </form>
+    <p class="quiet"><a href="https://chromewebstore.google.com/detail/illi-mouse-gesture-video/hocdlcekmbokkepblkopcefmenhnincg" target="_blank" rel="noopener">Install illi first</a></p>
+  </section>
+
+  <section class="card" data-panel="redeeming" hidden aria-live="polite">
+    <p class="kicker">Free Lifetime Pass</p>
+    <h1>Unlocking Lifetime Premium…</h1>
+    <p class="sub">No card required. This only takes a moment.</p>
+  </section>
+
+  <section class="card" data-panel="success" hidden>
+    <p class="kicker">Free Lifetime Pass</p>
+    <h1>Lifetime Premium unlocked — no card required</h1>
+    <p class="sub">You’re all set. Install illi, then sign in with the same email.</p>
+    <a class="button" id="installButton" href="https://chromewebstore.google.com/detail/illi-mouse-gesture-video/hocdlcekmbokkepblkopcefmenhnincg" target="_blank" rel="noopener">Install illi from the Chrome Web Store</a>
+    <p class="next">Open any YouTube video and sign in to illi with the same email. Your Lifetime Premium syncs automatically — no card needed.</p>
+  </section>
+
+  <section class="card" data-panel="error" hidden>
+    <p class="kicker">Free Lifetime Pass</p>
+    <h1 id="errorTitle">This pass isn’t available</h1>
+    <p class="sub" id="errorLead"></p>
+    <p class="quiet" id="errorHelp"><a href="/gift/">Try a different code</a> · <a href="mailto:hey@illi.world">hey@illi.world</a></p>
+  </section>
+</main>
+</body>
+</html>
